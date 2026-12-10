@@ -250,7 +250,7 @@ class ParentStowPreparationTests(unittest.TestCase):
                 command = mock_bin / name
                 command.write_text(f"#!/bin/sh\n{body}")
                 command.chmod(0o755)
-            for name in ("ls", "basename"):
+            for name in ("ls", "basename", "dirname"):
                 found = shutil.which(name, path=os.defpath)
                 self.assertIsNotNone(found, f"missing safe test utility: {name}")
                 (safe_bin / name).symlink_to(Path(found).resolve(strict=True))
