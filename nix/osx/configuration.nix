@@ -7,6 +7,7 @@ in {
     [ 
       # System builtin settings
       ./macos-settings.nix
+      ./nix-store-maintenance.nix
 
       # Applications settigs
       ./developer-tools.nix
