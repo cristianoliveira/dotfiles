@@ -8,7 +8,7 @@ in {
     script = ''
       set -eu
 
-      ${nixBin}/nix-env --profile ${systemProfile} --delete-generations +50
+      ${nixBin}/nix-env --profile ${systemProfile} --delete-generations +20
       exec ${nixBin}/nix-store --gc --quiet
     '';
 
