@@ -38,12 +38,14 @@ jobs:
     change:
       - 'nix/**/*.nix'
       - 'nix/osx/aerospace/*.applescript'
+      - 'nix/osx/aerospace/numeric-marks.py'
     # run_on_init: true
 
-  - name: test Brave tab gestures
+  - name: test AeroSpace helpers
     run: python3 -m unittest discover -s nix/osx/aerospace/tests -v
     change:
       - 'nix/osx/aerospace/*.applescript'
+      - 'nix/osx/aerospace/numeric-marks.py'
       - 'nix/osx/aerospace/tests/**/*.py'
     ignore:
       - '**/__pycache__'

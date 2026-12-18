@@ -32,6 +32,9 @@ Linux shortcuts are read from the Sway config. macOS shortcuts are read from the
   - Move-if-missed: `for_window [...] move container to workspace number 8` for the same matchers.
 
 ## Marks and focus helpers
+
+On macOS, press `⌘+Ctrl+M` and enter `1`–`5` or `7`–`9` to save a scratchpad slot. Press `⌘+Ctrl+<number>` to toggle it. The slot prefers the original window, then a unique window with the saved app bundle ID and title. If the title changed and the app has only one window, it uses that window. It does not launch closed apps or pick between ambiguous matches. Re-mark older slots once to save their app and title.
+
 - Mark YouTube windows for quick focus: `for_window` rules marking `y` for the YouTube matchers above.
 - Keybinding: `bindsym $mod+Ctrl+y` tries `con_mark="y"`, then YouTube matchers, else runs `exec youtube`.
 
@@ -44,7 +47,7 @@ Linux shortcuts are read from the Sway config. macOS shortcuts are read from the
 - Scratchpad: Aerospace scratchpad hooks are approximated via sway’s native scratchpad (`move to scratchpad` + `scratchpad show`) and optional helper scripts; there is no 1:1 `exec-on-workspace-change` hook.
 - Layout hotkeys: Aerospace uses `cmd-ctrl-s/t` for v/h accordion. In sway, map to `bindsym $mod+Ctrl+s layout tabbed` and `bindsym $mod+Ctrl+t layout stacking` (or a custom script) because sway has tabbed/stacked instead of accordion.
 - Relocate/resize modes: Aerospace `mode relocate` (u/i/o/j/k/l for window positions) and `mode resize` (u/i/o/j/k/l for fractional resize) can be mirrored with sway `mode relocate { bindsym u move position … }` and `mode resize { bindsym u resize set width 50ppt … }` if parity is desired; not present by default.
-- Scratchpad quick slots: Aerospace uses `cmd-ctrl-[1-9,0]` to show marks from scratchpad. Sway equivalent would be `bindsym $mod+Ctrl+<n> exec swaymsg [con_mark="<n>"] scratchpad show || <launch>`; currently not mirrored.
+- Scratchpad quick slots: AeroSpace uses `cmd-ctrl-[1-5,7-9]` to show numeric marks; `cmd-ctrl-0` is reserved for Finder. A Sway binding with `con_mark` could recall a live mark but would not recover it after restart.
 - Dialog-based marks (Aerospace cmd-ctrl-m/quote/semicolon prompts) are not mirrored; sway uses fixed-mark keybindings instead.
 - Workspace back/forth: Aerospace `cmd-ctrl-o` is mirrored as `bindsym $mod+Ctrl+o workspace back_and_forth`. Window cycling (similar to macOS `Mod+`) is implemented as `bindsym $mod+grave exec ~/.dotfiles/bin/sway-cycle-app.sh`.
 - Jump mode: Aerospace `mode.jump` to focus marks is mirrored by sway `mode "goto"` bound to `$mod+apostrophe` (matching cmd-quote), covering digits and the QWERTY rows plus home row (`1-0, qwertyuiop, asdfghjkl, zxcvbn, t,y`).

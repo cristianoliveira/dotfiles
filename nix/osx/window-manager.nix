@@ -2,6 +2,10 @@
 let
   gestureExecutable = "${pkgs.cafune}/bin/cafune";
   braveTabs = pkgs.writeText "brave-tabs.applescript" (builtins.readFile ./aerospace/brave-tabs.applescript);
+  numericMarks = pkgs.writeShellScript "aerospace-numeric-marks" ''
+    exec ${pkgs.python3}/bin/python3 ${./aerospace/numeric-marks.py} "$@"
+  '';
+  numericMarkSlots = lib.strings.stringToCharacters "12345789";
   cycleWorkspace = pkgs.writeShellScript "aerospace-cycle-workspace" ''
     set -euo pipefail
 
@@ -334,11 +338,8 @@ in {
           cmd-h = []; # Disable "hide application"
           cmd-alt-h = []; # Disable "hide others"
 
-          # MOD+CTRL+m to set a mark
-          cmd-ctrl-m = ''
-            exec-and-forget aerospace-marks mark \
-              $(osascript -e 'text returned of (display dialog "mark" default answer "")')
-          '';
+          # MOD+CTRL+m to set a mark; numeric slots remember the app and title
+          cmd-ctrl-m = "exec-and-forget ${numericMarks} mark";
           # MOD+CTRL+' to focus a mark
           cmd-ctrl-quote = ''
             exec-and-forget aerospace-marks focus \
@@ -395,44 +396,9 @@ in {
                          || aerospace-focus-app.sh 'Wire' 'Call'
           '';
 
-          # Sequoia
-          # SCRATCHPAD DYNAMIC BINDINGS
-          # Left hand quick access
-          cmd-ctrl-1 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 1 -a)"''
-          ];
-          cmd-ctrl-2 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 2 -a)"''
-          ];
-          cmd-ctrl-3 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 3 -a)"''
-          ];
-          cmd-ctrl-4 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 4 -a)"''
-          ];
-          cmd-ctrl-5 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 5 -a)"''
-          ];
-
-          # Right hand quick access
-          cmd-ctrl-7 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 7 -a)"''
-          ];
-          cmd-ctrl-8 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 8 -a)"''
-          ];
-          cmd-ctrl-9 = [
-            ''exec-and-forget aerospace-scratchpad show \
-                            "$(aerospace-marks get 9 -a)"''
-          ];
-        };
+        } // builtins.listToAttrs (map (slot:
+          lib.nameValuePair "cmd-ctrl-${slot}" "exec-and-forget ${numericMarks} show ${slot}"
+        ) numericMarkSlots);
 
         # GOTO-MARKS
         mode.mark.binding = (lib.lists.foldl' (
@@ -440,7 +406,7 @@ in {
           acc
           // {
             "${letter}" = [
-              "exec-and-forget aerospace-marks mark ${letter}"
+              "exec-and-forget ${numericMarks} mark ${letter}"
               "mode main"
             ];
           }
