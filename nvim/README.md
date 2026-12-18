@@ -66,8 +66,18 @@ Custom UltiSnips snippets live in `mysnippets/`. Mostly geared toward note-takin
 - Node / Go runtimes for LSP servers (via mason)
 
 Shared Nix packages provide the Tree-sitter CLI. Rebuild the system after updating
-these packages. Run `:TSUpdate` after updating the Tree-sitter plugins, then restart
-Neovim. Missing configured parsers install asynchronously; reopen the buffer after
+these packages. Check `tree-sitter --version` if an older CLI on your `PATH` takes
+precedence over the system version.
+
+Pulling the dotfiles does not update existing Lazy plugin checkouts. If Markdown
+fails with a `conceal_line` traceback in `nvim-treesitter/query_predicates.lua`,
+restore the locked Tree-sitter plugins before updating the parsers:
+
+1. Run `:Lazy restore nvim-treesitter nvim-treesitter-textobjects` and wait for it to finish.
+2. Restart Neovim, then run `:TSUpdate`.
+3. Restart any other open Neovim sessions so they stop using the old plugin code.
+
+Missing configured parsers install asynchronously. Reopen the buffer after
 installation to enable highlighting.
 
 ## Tree-sitter regression check
