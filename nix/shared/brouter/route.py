@@ -39,8 +39,8 @@ DEV = re.compile(
     # Other development patterns retain their existing raw URL matching.
     rb"local\.zinfra\.io"
 )
-WORK_START = time(7, 0)
-WORK_END = time(18, 0)
+WORK_START = time(5, 0)
+WORK_END = time(15, 0)
 
 def is_working_hours(now: datetime) -> bool:
     """Return whether a local Mac datetime is within the work window."""
